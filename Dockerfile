@@ -1,11 +1,11 @@
 # Stage 1: deps
-FROM docker.io/library/node:22.23-alpine3.24 AS deps
+FROM docker.io/library/node:22.24-alpine3.24 AS deps
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
 RUN corepack enable pnpm && pnpm install --frozen-lockfile
 
 # Stage 2: lint, then static build (dist/); `pnpm build` runs astro check first
-FROM docker.io/library/node:22.23-alpine3.24 AS builder
+FROM docker.io/library/node:22.24-alpine3.24 AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
