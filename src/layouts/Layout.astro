@@ -40,7 +40,8 @@ const ogImage = `${SITE_URL}/og/${lang}.png`;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <link rel="icon" href="/icon.png" sizes="500x500" type="image/png" />
-    <Font cssVariable="--font-geist-mono" preload />
+    <Font cssVariable="--font-dm-sans" preload />
+    <Font cssVariable="--font-geist-mono" />
     <Font cssVariable="--font-bricolage" preload />
     <!-- Saved theme (src/lib/theme.ts) applied before the first paint, no flash -->
     <script is:inline>
@@ -59,7 +60,7 @@ const ogImage = `${SITE_URL}/og/${lang}.png`;
       })();
     </script>
   </head>
-  <body class="min-h-full flex flex-col font-mono text-ink">
+  <body class="min-h-full flex flex-col font-sans text-ink">
     <Header client:load lang={lang} nav={dict.nav} labels={dict.header} />
     <slot />
   </body>

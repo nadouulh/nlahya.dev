@@ -156,7 +156,7 @@ export function Header({
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b bg-background/80 text-foreground backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex h-14 w-full max-w-[88rem] items-center justify-between px-6">
+      <div className="mx-auto flex h-14 w-full max-w-[1408px] items-center justify-between px-6">
         <div>
             <a href="#home" className="flex items-center gap-2 whitespace-nowrap font-display text-xl font-extrabold tracking-tight text-foreground dark:text-primary">
             <img
@@ -198,7 +198,7 @@ export function Header({
       </div>
       {open ? (
         <nav className="border-t lg:hidden">
-          <div className="mx-auto flex w-full max-w-[88rem] flex-col gap-1 px-6 py-5">
+          <div className="mx-auto flex w-full max-w-[1408px] flex-col gap-1 px-6 py-5">
             {links.map((link) => (
               <a
                 key={link.href}

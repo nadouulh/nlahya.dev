@@ -40,10 +40,9 @@ const en = {
       { label: "Hobbies", value: "Karate (7 years in individual and team events) · drawing · calligraphy" },
     ],
     availability:
-      "Looking for a **DevOps, Cloud or AI** internship · Jun–Sep 2027 (min. 9 weeks)",
+      "Looking for an internship in **DevOps, Platform Engineering, SRE, MLOps or AI research** · Jun–Sep 2027 (min. 9 weeks)",
   },
   projects: {
-    index: "01 — Projects",
     title: "Things I've built",
     nowBuilding: "Now building",
     private: "Private on GitLab · open-source soon",
@@ -81,7 +80,6 @@ const en = {
     underlay: "Both clusters tunnel over the blades' network with VXLAN",
   },
   experience: {
-    index: "02 — Experience",
     title: "Where I've worked",
     railwai: {
       role: "DevOps Engineering Apprentice",
@@ -107,7 +105,6 @@ const en = {
     },
   },
   volunteering: {
-    index: "03 — Volunteering",
     title: "Beyond work",
     polycloud: {
       role: "Polycloud Organizer",
@@ -118,7 +115,6 @@ const en = {
     },
   },
   skills: {
-    index: "04 — Soft skills",
     title: "How I work",
     items: [
       { title: "Communication", proof: "I document my work to keep a record I can come back to, which also feeds the reports for my apprenticeship. In team projects, I write up my progress and technical choices so that anyone who wasn't there can follow them, and to back up my merge requests. At MOCO'26, I presented my research as a poster." },
@@ -129,7 +125,6 @@ const en = {
     ],
   },
   tools: {
-    index: "05 — Tools",
     title: "What I work with",
     groups: {
       railwai: "Every day at RAILwAI",
@@ -138,7 +133,6 @@ const en = {
     },
   },
   now: {
-    index: "06 — Now",
     title: "Currently",
     lead: "Building **Omni**, a self-hostable collaboration suite running on Talos Kubernetes over a Proxmox cluster.",
     detail:
@@ -153,7 +147,6 @@ const en = {
     back: "Back home",
   },
   contact: {
-    index: "07 — Contact",
     titleStart: "Let's build something ",
     titleHighlight: "useful",
     titleEnd: ".",

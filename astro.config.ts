@@ -14,6 +14,17 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
+      name: "DM Sans",
+      cssVariable: "--font-dm-sans",
+      weights: ["100 1000"],
+      styles: ["normal", "italic"],
+      subsets: ["latin", "latin-ext"],
+      fallbacks: ["sans-serif"],
+      // Optical size axis: letterforms adapt to the font size
+      options: { experimental: { variableAxis: { opsz: [["9", "40"]] } } },
+    },
+    {
+      provider: fontProviders.google(),
       name: "Geist Mono",
       cssVariable: "--font-geist-mono",
       weights: ["100 900"],

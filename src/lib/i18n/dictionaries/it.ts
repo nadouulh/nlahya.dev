@@ -42,10 +42,9 @@ const it: Dictionary = {
       { label: "Tempo libero", value: "Karate (7 anni di gare individuali e a squadra) · disegno · calligrafia" },
     ],
     availability:
-      "Alla ricerca di un tirocinio in **DevOps, Cloud o IA** · giu–set 2027 (min. 9 settimane)",
+      "Alla ricerca di un tirocinio in **DevOps, Platform Engineering, SRE, MLOps o ricerca IA** · giu–set 2027 (min. 9 settimane)",
   },
   projects: {
-    index: "01 — Progetti",
     title: "Cosa ho costruito",
     nowBuilding: "In corso",
     private: "Repository privato su GitLab · presto open source",
@@ -83,7 +82,6 @@ const it: Dictionary = {
     underlay: "Entrambi i cluster passano sulla rete delle blade tramite VXLAN",
   },
   experience: {
-    index: "02 — Esperienza",
     title: "Dove ho lavorato",
     railwai: {
       role: "Apprendista ingegnera DevOps",
@@ -109,7 +107,6 @@ const it: Dictionary = {
     },
   },
   volunteering: {
-    index: "03 — Volontariato",
     title: "Oltre il lavoro",
     polycloud: {
       role: "Organizzatrice della Polycloud",
@@ -120,7 +117,6 @@ const it: Dictionary = {
     },
   },
   skills: {
-    index: "04 — Soft skills",
     title: "Come lavoro",
     items: [
       { title: "Comunicazione", proof: "Documento il mio lavoro per tenerne traccia e poterci tornare sopra, e mi serve anche per i report del mio apprendistato. In team annoto i miei progressi e le scelte tecniche, perché restino comprensibili a chi non c'era e per accompagnare le mie merge request. Al MOCO'26 ho presentato la mia ricerca con un poster." },
@@ -131,7 +127,6 @@ const it: Dictionary = {
     ],
   },
   tools: {
-    index: "05 — Strumenti",
     title: "Con cosa lavoro",
     groups: {
       railwai: "Ogni giorno in RAILwAI",
@@ -140,7 +135,6 @@ const it: Dictionary = {
     },
   },
   now: {
-    index: "06 — Adesso",
     title: "In questo momento",
     lead: "Lavoro su **Omni**, una suite collaborativa self-hosted che gira su Talos Kubernetes sopra un cluster Proxmox.",
     detail:
@@ -155,7 +149,6 @@ const it: Dictionary = {
     back: "Torna alla home",
   },
   contact: {
-    index: "07 — Contatti",
     titleStart: "Costruiamo qualcosa di ",
     titleHighlight: "utile",
     titleEnd: ".",

@@ -126,20 +126,20 @@ const EXPERIENCE = [
 // Same order as the skills items in the dictionaries
 const SKILL_ICONS = [MessageSquareText, Users, RefreshCcw, GraduationCap, ListChecks];
 
-// Grouped by text length so cards on a row have similar heights:
-// the three short ones first, then the two long ones side by side
+// Width follows text length so cards on a row end up about the same height:
+// the three shorter ones on 3/4/5 twelfths, then the two longest side by side
 const SKILL_LAYOUT = [
-  { item: 0, className: "lg:col-span-2" }, // Communication
-  { item: 2, className: "lg:col-span-2" }, // Feedback
-  { item: 3, className: "lg:col-span-2" }, // Learning fast
-  { item: 1, className: "lg:col-span-3" }, // Collaboration
-  { item: 4, className: "sm:col-span-2 lg:col-span-3" }, // Rigor
+  { item: 2, className: "lg:col-span-3" }, // Feedback (shortest)
+  { item: 3, className: "lg:col-span-4" }, // Learning fast
+  { item: 1, className: "lg:col-span-5" }, // Collaboration
+  { item: 0, className: "lg:col-span-6" }, // Communication
+  { item: 4, className: "sm:col-span-2 lg:col-span-6" }, // Rigor
 ];
 
 const inlineLink =
   "font-medium text-link underline underline-offset-2 hover:text-atomic-tangerine-500";
 
-const chip = "rounded-full bg-chip px-3 py-0.5 text-xs font-medium text-chip-foreground";
+const chip = "text-sm font-medium text-chip-foreground";
 
 // App-icon style tile, tinted with the theme (white parts of a logo stay visible)
 function Logo({ src, className }: { src: string; className?: string }) {
@@ -152,13 +152,7 @@ function Logo({ src, className }: { src: string; className?: string }) {
 
 function StackList({ stack }: { stack: readonly string[] }) {
   return (
-    <ul className="flex flex-wrap gap-2">
-      {stack.map((tech) => (
-        <li key={tech} className="rounded-md border border-hairline px-2.5 py-0.5 text-[13px] text-ink-muted">
-          {tech}
-        </li>
-      ))}
-    </ul>
+    <p className="text-[0.875rem] text-ink-muted">{stack.join(" · ")}</p>
   );
 }
 
@@ -174,91 +168,91 @@ export function HomePage({ lang }: { lang: Locale }) {
 
   return (
     <>
-      <main className="mx-auto flex w-full max-w-[88rem] flex-col gap-10 px-4 pb-10 pt-24 sm:gap-14 sm:px-6 sm:pt-28 md:pr-12">
+      <main className="mx-auto flex w-full max-w-[1408px] flex-col gap-10 px-4 pb-10 pt-14 sm:gap-14 sm:px-6 md:pr-12">
         {/* Hero */}
-        <Card id="home" className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <h1 className="whitespace-nowrap font-display text-[clamp(2.5rem,8vw,4rem)] font-extrabold leading-[0.92] tracking-[-0.035em] text-heading">
-              Nadia Lahya
-            </h1>
-            <p className="font-display text-[clamp(1.6rem,5vw,2.25rem)] font-bold leading-[1.1] tracking-tight text-subheading">
-              {t.hero.role}
-            </p>
-            <p className="text-pretty text-base leading-[1.75] sm:text-[17px]">
-              {t.hero.tagline}
-            </p>
-            <p className="text-pretty text-[15px] text-ink-muted">{t.hero.intro}</p>
-            <div className="flex flex-col gap-2.5 text-sm font-semibold sm:flex-row">
-              {CV_URL ? (
+        {/* First screen: the hero is centered in the space left under the fixed header (h-14) */}
+        <div className="flex min-h-[calc(100svh-3.5rem)] items-center py-6">
+          <Card id="home" className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+            <div className="flex flex-col gap-5">
+              <h1 className="whitespace-nowrap font-display text-[clamp(2.5rem,8vw,4rem)] font-extrabold leading-[0.92] tracking-[-0.035em] text-heading">
+                Nadia Lahya
+              </h1>
+              <p className="font-display text-[clamp(1.6rem,5vw,2.25rem)] font-bold leading-[1.1] tracking-tight text-subheading">
+                {t.hero.role}
+              </p>
+              <p className="text-pretty text-base leading-[1.75] sm:text-[1.0625rem]">
+                {t.hero.tagline}
+              </p>
+              <p className="text-pretty text-[0.9375rem] text-ink-muted">{t.hero.intro}</p>
+              <div className="flex flex-col gap-2.5 text-sm font-semibold sm:flex-row">
+                {CV_URL ? (
+                  <a
+                    href={CV_URL}
+                    download
+                    className="flex h-11 items-center justify-center gap-2 rounded-xl bg-lavender-veil-400 px-4 text-white transition-colors hover:bg-gold-300 hover:text-atomic-tangerine-500 sm:min-w-[170px]"
+                  >
+                    <ArrowDownToLine className="size-4" />
+                    {t.hero.cv}
+                  </a>
+                ) : null}
                 <a
-                  href={CV_URL}
-                  download
-                  className="flex h-11 items-center justify-center gap-2 rounded-xl bg-lavender-veil-400 px-4 text-white transition-colors hover:bg-gold-300 hover:text-atomic-tangerine-500 sm:min-w-[170px]"
+                  href="#contact"
+                  className="flex h-11 items-center justify-center gap-2 rounded-xl border border-hairline px-4 transition-colors hover:border-transparent hover:bg-gold-100 hover:text-atomic-tangerine-500 sm:min-w-[170px]"
                 >
-                  <ArrowDownToLine className="size-4" />
-                  {t.hero.cv}
+                  <MailPen className="size-4" />
+                  {t.hero.contact}
                 </a>
-              ) : null}
-              <a
-                href="#contact"
-                className="flex h-11 items-center justify-center gap-2 rounded-xl border border-hairline px-4 transition-colors hover:border-transparent hover:bg-gold-100 hover:text-atomic-tangerine-500 sm:min-w-[170px]"
-              >
-                <MailPen className="size-4" />
-                {t.hero.contact}
-              </a>
-            </div>
-          </div>
-
-          <aside
-            aria-label={t.hero.glanceTitle}
-            className="relative flex flex-col gap-4 rounded-2xl border border-hairline bg-surface-inner p-6 sm:p-7"
-          >
-            <img
-              src="/icon.png"
-              alt=""
-              width={96}
-              height={96}
-              loading="lazy"
-              decoding="async"
-              className="absolute -right-2 -top-9 size-20 rotate-[10deg] sm:-right-5 sm:size-24"
-            />
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
-              {t.hero.glanceTitle}
-            </p>
-            {t.hero.glance.map((row) => (
-              <div
-                key={row.label}
-                className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 border-t border-dashed border-hairline pt-3.5 text-sm"
-              >
-                <span className="text-ink-muted">{row.label}</span>
-                <span className="font-semibold">{row.value}</span>
               </div>
-            ))}
-          </aside>
-          <p className="flex w-full items-start gap-2.5 rounded-xl bg-gold-300 px-4 py-3 text-[15px] text-[#2a0718] sm:items-center lg:col-span-2">
-            <span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-atomic-tangerine-500 sm:mt-0" />
-            <span>
+            </div>
+
+            <aside
+              aria-label={t.hero.glanceTitle}
+              className="relative flex flex-col gap-4 rounded-2xl border border-hairline bg-surface-inner p-6 sm:p-7"
+            >
+              <img
+                src="/icon.png"
+                alt=""
+                width={96}
+                height={96}
+                loading="lazy"
+                decoding="async"
+                className="absolute -right-2 -top-9 size-20 rotate-[10deg] sm:-right-5 sm:size-24"
+              />
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+                {t.hero.glanceTitle}
+              </p>
+              {t.hero.glance.map((row) => (
+                <div
+                  key={row.label}
+                  className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 border-t border-dashed border-hairline pt-3.5 text-sm"
+                >
+                  <span className="text-ink-muted">{row.label}</span>
+                  <span className="font-semibold">{row.value}</span>
+                </div>
+              ))}
+            </aside>
+            <p className="w-full text-balance rounded-xl bg-gold-300 px-4 py-3 text-center text-[0.9375rem] text-[#2a0718] lg:col-span-2">
               <RichText text={t.hero.availability} />
-            </span>
-          </p>
-        </Card>
+            </p>
+          </Card>
+        </div>
 
         {/* Projects */}
         <Card id="projects" className="flex flex-col gap-10">
-          <SectionHeading index={t.projects.index} title={t.projects.title} className="items-center text-center" />
+          <SectionHeading title={t.projects.title} className="items-center text-center" />
 
           <article className="flex flex-col gap-7 rounded-2xl border border-hairline bg-surface-inner p-4 sm:p-5">
             <div className="flex flex-col gap-4 px-1 py-2 sm:py-3">
               <header className="flex items-center gap-4">
                 <Logo src="/logos/omni.png" className="size-[4.5rem]" />
                 <div className="flex flex-col items-start gap-2">
-                  <div className="flex flex-wrap gap-2">
+                  <h3 className="font-display text-4xl font-extrabold leading-none tracking-tight">omni</h3>
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-gold-300 px-3 py-0.5 text-xs font-semibold text-[#2a0718]">
                       {t.projects.nowBuilding}
                     </span>
                     <span className={chip}>{t.projects.omni.tag}</span>
                   </div>
-                  <h3 className="font-display text-4xl font-extrabold leading-none tracking-tight">omni</h3>
                 </div>
               </header>
               <p className="text-pretty">{t.projects.omni.description}</p>
@@ -292,19 +286,19 @@ export function HomePage({ lang }: { lang: Locale }) {
                 <header className="flex items-center gap-4">
                   <Logo src={project.logo} />
                   <div className="flex min-w-0 flex-col items-start gap-1">
-                    <h3 className="font-display text-[28px] font-extrabold leading-tight tracking-tight">
+                    <h3 className="font-display text-[1.75rem] font-extrabold leading-tight tracking-tight">
                       {project.title}
                     </h3>
                     <span className={chip}>{t.projects[project.id].tag}</span>
                   </div>
                 </header>
-                <p className="text-pretty text-[15px]">{t.projects[project.id].description}</p>
+                <p className="text-pretty text-[0.9375rem]">{t.projects[project.id].description}</p>
                 <StackList stack={project.stack} />
                 <a
                   href={project.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-[15px] font-semibold text-link hover:text-atomic-tangerine-500"
+                  className="mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-[0.9375rem] font-semibold text-link hover:text-atomic-tangerine-500"
                 >
                   {t.projects.viewOnGithub}
                   <ArrowUpRight className="size-4" />
@@ -316,7 +310,7 @@ export function HomePage({ lang }: { lang: Locale }) {
 
         {/* Experience */}
         <Card id="experience" className="flex flex-col gap-10">
-          <SectionHeading index={t.experience.index} title={t.experience.title} className="items-center text-center" />
+          <SectionHeading title={t.experience.title} className="items-center text-center" />
           <div className="relative flex flex-col gap-7 pl-9 sm:pl-10">
             <div className="absolute bottom-2 left-[13px] top-2 w-px bg-timeline" />
             {EXPERIENCE.map((item) => (
@@ -327,16 +321,18 @@ export function HomePage({ lang }: { lang: Locale }) {
                 <span className="absolute -left-9 top-7 flex size-7 items-center justify-center rounded-full border-2 border-lavender-veil-400 bg-surface-inner sm:-left-10">
                   <span className="size-2.5 rounded-full bg-atomic-tangerine-500" />
                 </span>
-                {/* Date under the title: own row on phones, under the text column from sm, never beside it */}
-                <header className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-3 sm:gap-x-4 sm:gap-y-2">
+                {/* Date on the title's line, wrapping under it when space runs out */}
+                <header className="flex items-start gap-3 sm:gap-4">
                   <Logo src={item.logo} className="size-11 sm:size-14" />
-                  <div className="flex min-w-0 flex-col gap-1">
-                    <h3 className="font-display text-2xl font-bold leading-tight">{t.experience[item.id].role}</h3>
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="font-display text-2xl font-bold leading-tight">{t.experience[item.id].role}</h3>
+                      <span className="whitespace-nowrap text-[0.9375rem] font-medium text-ink-muted">{t.experience[item.id].date}</span>
+                    </div>
                     <p className="font-semibold text-link">{item.org}</p>
                   </div>
-                  <span className="col-span-2 w-fit whitespace-nowrap rounded-full bg-chip px-3 py-1 text-[13px] font-medium text-chip-foreground sm:col-span-1 sm:col-start-2">{t.experience[item.id].date}</span>
                 </header>
-                <p className="text-pretty text-[15px]">
+                <p className="text-pretty text-[0.9375rem]">
                   <RichText text={t.experience[item.id].summary} linkClassName={inlineLink} />
                 </p>
                 {"publication" in item ? (
@@ -362,7 +358,7 @@ export function HomePage({ lang }: { lang: Locale }) {
                       <span className="text-xs font-semibold uppercase tracking-[0.06em]">
                         {t.experience.publication.label}
                       </span>
-                      <strong className="font-display text-lg leading-snug sm:text-[19px]">
+                      <strong className="font-display text-lg leading-snug sm:text-[1.1875rem]">
                         {item.publication.title}
                       </strong>
                     </div>
@@ -375,8 +371,8 @@ export function HomePage({ lang }: { lang: Locale }) {
                           rel="noopener noreferrer"
                           className={
                             index === 0
-                              ? "flex min-h-11 items-center rounded-[10px] bg-[#2a0718] px-4 text-sm font-semibold text-white"
-                              : "flex min-h-11 items-center rounded-[10px] border-[1.5px] border-[#2a0718] px-4 text-sm font-semibold text-[#2a0718] hover:bg-[#2a0718] hover:text-white"
+                              ? "flex min-h-11 items-center rounded-md bg-[#2a0718] px-4 text-sm font-semibold text-white"
+                              : "flex min-h-11 items-center rounded-md border-[1.5px] border-[#2a0718] px-4 text-sm font-semibold text-[#2a0718] hover:bg-[#2a0718] hover:text-white"
                           }
                         >
                           {t.experience.publication[link.key]}
@@ -392,17 +388,19 @@ export function HomePage({ lang }: { lang: Locale }) {
 
         {/* Volunteering */}
         <Card id="volunteering" className="flex flex-col gap-10">
-          <SectionHeading index={t.volunteering.index} title={t.volunteering.title} className="items-center text-center" />
+          <SectionHeading title={t.volunteering.title} className="items-center text-center" />
           <article className="flex flex-col gap-3 rounded-2xl border border-hairline bg-surface-inner p-5 sm:p-7">
-            <header className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-3 sm:gap-x-4 sm:gap-y-2">
+            <header className="flex items-start gap-3 sm:gap-4">
               <Logo src="/logos/polycloud.svg" className="size-11 sm:size-14" />
-              <div className="flex min-w-0 flex-col gap-1">
-                <h3 className="font-display text-2xl font-bold leading-tight">{t.volunteering.polycloud.role}</h3>
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="font-display text-2xl font-bold leading-tight">{t.volunteering.polycloud.role}</h3>
+                  <span className="whitespace-nowrap text-[0.9375rem] font-medium text-ink-muted">{t.volunteering.polycloud.date}</span>
+                </div>
                 <p className="font-semibold text-link">{t.volunteering.polycloud.position}</p>
               </div>
-              <span className="col-span-2 w-fit whitespace-nowrap rounded-full bg-chip px-3 py-1 text-[13px] font-medium text-chip-foreground sm:col-span-1 sm:col-start-2">{t.volunteering.polycloud.date}</span>
             </header>
-            <p className="text-pretty text-[15px]">{t.volunteering.polycloud.summary}</p>
+            <p className="text-pretty text-[0.9375rem]">{t.volunteering.polycloud.summary}</p>
             <ul className="flex flex-wrap gap-2">
               {POLYCLOUD_LINKS.map((link) => (
                 <li key={link.label}>
@@ -429,8 +427,8 @@ export function HomePage({ lang }: { lang: Locale }) {
 
         {/* Soft skills, each backed by something concrete */}
         <Card id="skills" className="flex flex-col gap-10">
-          <SectionHeading index={t.skills.index} title={t.skills.title} className="items-center text-center" />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          <SectionHeading title={t.skills.title} className="items-center text-center" />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
             {SKILL_LAYOUT.map(({ item, className }) => {
               const skill = t.skills.items[item];
               const Icon = SKILL_ICONS[item];
@@ -445,7 +443,7 @@ export function HomePage({ lang }: { lang: Locale }) {
                     </span>
                     {skill.title}
                   </h3>
-                  <p className="text-pretty text-[15px]">{skill.proof}</p>
+                  <p className="text-pretty text-[0.9375rem]">{skill.proof}</p>
                 </article>
               );
             })}
@@ -455,19 +453,19 @@ export function HomePage({ lang }: { lang: Locale }) {
         {/* Tools + Now */}
         <div className="grid gap-10 sm:gap-14 lg:grid-cols-2 lg:gap-8">
           <Card id="tools" className="flex flex-col gap-7 lg:p-12">
-            <SectionHeading index={t.tools.index} title={t.tools.title} />
+            <SectionHeading title={t.tools.title} />
             <Tools titles={t.tools.groups} />
           </Card>
           <Card id="now" className="flex flex-col gap-5 lg:p-12">
-            <SectionHeading index={t.now.index} title={t.now.title} />
+            <SectionHeading title={t.now.title} />
             <p className="font-display text-xl font-medium leading-snug sm:text-2xl">
               <RichText text={t.now.lead} strongClassName="font-bold text-link" />
             </p>
-            <p className="text-[15px] text-ink-muted">{t.now.detail}</p>
-            <p className="border-t border-dashed border-hairline pt-5 text-[15px]">
+            <p className="text-[0.9375rem] text-ink-muted">{t.now.detail}</p>
+            <p className="border-t border-dashed border-hairline pt-5 text-[0.9375rem]">
               <RichText text={t.now.polycloud} strongClassName="font-bold text-link" />
             </p>
-            <p className="mt-auto flex items-center gap-2 text-[13px] text-ink-muted">
+            <p className="mt-auto flex items-center gap-2 text-[0.8125rem] text-ink-muted">
               <span className="size-2 rounded-full bg-atomic-tangerine-500" />
               {t.now.updated}
             </p>
@@ -476,7 +474,6 @@ export function HomePage({ lang }: { lang: Locale }) {
 
         {/* Contact */}
         <Card id="contact" className="flex flex-col items-center gap-7 text-center lg:p-[4.5rem]">
-          <p className="text-[13px] font-medium text-ink-muted">{t.contact.index}</p>
           <h2 className="max-w-3xl text-balance font-display text-[clamp(2.5rem,8vw,4.5rem)] font-extrabold leading-none tracking-[-0.035em] text-heading">
             {t.contact.titleStart}
             <span className="text-atomic-tangerine-500">{t.contact.titleHighlight}</span>
@@ -488,7 +485,7 @@ export function HomePage({ lang }: { lang: Locale }) {
                 key={link.label}
                 href={link.href}
                 {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="flex min-h-12 items-center gap-2 rounded-xl border border-hairline bg-surface-inner px-4 text-[15px] font-semibold text-link transition-colors hover:text-atomic-tangerine-500"
+                className="flex min-h-12 items-center gap-2 rounded-xl border border-hairline bg-surface-inner px-4 text-[0.9375rem] font-semibold text-link transition-colors hover:text-atomic-tangerine-500"
               >
                 {link.icon}
                 {link.label}

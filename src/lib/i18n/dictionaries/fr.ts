@@ -42,10 +42,9 @@ const fr: Dictionary = {
       { label: "Loisirs", value: "Karaté (7 ans en individuel et en équipe) · dessin · calligraphie" },
     ],
     availability:
-      "À la recherche d'un stage en **DevOps, Cloud ou IA** · juin–sept. 2027 (9 semaines min.)",
+      "À la recherche d'un stage en **DevOps, Platform Engineering, SRE, MLOps ou recherche IA** · juin–sept. 2027 (9 semaines min.)",
   },
   projects: {
-    index: "01 — Projets",
     title: "Ce que j'ai construit",
     nowBuilding: "En cours",
     private: "Dépôt privé sur GitLab · bientôt open source",
@@ -84,7 +83,6 @@ const fr: Dictionary = {
     underlay: "Les deux clusters passent par le réseau des lames grâce au VXLAN",
   },
   experience: {
-    index: "02 — Expérience",
     title: "Où j'ai travaillé",
     railwai: {
       role: "Apprentie ingénieure DevOps",
@@ -110,7 +108,6 @@ const fr: Dictionary = {
     },
   },
   volunteering: {
-    index: "03 — Bénévolat",
     title: "En dehors du travail",
     polycloud: {
       role: "Organisatrice de la Polycloud",
@@ -121,7 +118,6 @@ const fr: Dictionary = {
     },
   },
   skills: {
-    index: "04 — Savoir-être",
     title: "Ma façon de travailler",
     items: [
       { title: "Communication", proof: "Je documente mon travail pour en garder une trace et pouvoir y revenir, ce qui me sert aussi pour les rapports de mon alternance. En équipe, je consigne mes avancées et mes choix techniques pour qu'ils restent compréhensibles par quelqu'un qui n'était pas là, et pour accompagner mes merge requests. À MOCO'26, j'ai présenté mes recherches en poster." },
@@ -132,7 +128,6 @@ const fr: Dictionary = {
     ],
   },
   tools: {
-    index: "05 — Outils",
     title: "Avec quoi je travaille",
     groups: {
       railwai: "Au quotidien chez RAILwAI",
@@ -141,7 +136,6 @@ const fr: Dictionary = {
     },
   },
   now: {
-    index: "06 — Actuellement",
     title: "En ce moment",
     lead: "Je travaille sur **Omni**, une suite collaborative auto-hébergeable qui tourne sur Kubernetes Talos au-dessus d'un cluster Proxmox.",
     detail:
@@ -156,7 +150,6 @@ const fr: Dictionary = {
     back: "Retour à l'accueil",
   },
   contact: {
-    index: "07 — Contact",
     titleStart: "Construisons quelque chose d'",
     titleHighlight: "utile",
     titleEnd: ".",
